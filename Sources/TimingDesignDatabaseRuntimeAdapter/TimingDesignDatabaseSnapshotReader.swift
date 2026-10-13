@@ -13,21 +13,20 @@ public struct TimingDesignDatabaseSnapshotReader: Sendable {
         budget: TimingDatabaseReadBudget
     ) async throws -> TimingSnapshotState {
         let timingFacetID = try TimingDatabaseFacet.timing.designFacetID
-        guard let root = snapshot.facetRoots.first(where: { $0.facetID == timingFacetID })?.digest else {
-            return TimingSnapshotState(timing: nil, invalidation: nil)
-        }
         guard let runtimeSnapshot = snapshot as? DesignDatabaseRuntimeSnapshot else {
             throw TimingDatabaseReadError.unsupportedSnapshotImplementation
         }
-        let state = try await runtimeSnapshot.withRuntimeReads(
+        let state: TimingDatabaseState? = try await runtimeSnapshot.withRuntimeReads(
             maximumReadCount: try budget.runtimeReadCount
         ) { reads in
-            try await TimingDatabaseRuntimeStateReader().read(
+            guard let root = snapshot.facetRoots.first(where: { $0.facetID == timingFacetID })?.digest else { return nil }
+            return try await TimingDatabaseRuntimeStateReader().read(
                 expectedRoot: root,
                 from: reads,
                 budget: budget
             )
         }
+        guard let state else { return TimingSnapshotState(timing: nil, invalidation: nil) }
         return TimingSnapshotState(
             timing: state,
             invalidation: try invalidation(for: state, in: snapshot)

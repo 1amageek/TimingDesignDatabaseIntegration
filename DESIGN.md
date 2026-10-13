@@ -4,7 +4,10 @@
 
 Host-only package integrating canonical TimingCore values with exact database
 facets. Parent: [LSI](../DESIGN.md). Existing schema and runtime-adapter targets
-retain their public responsibilities; this adoption changes dependency identity.
+retain their public responsibilities. Child designs own schema and Runtime details.
+
+Children: [Schema](Sources/TimingDesignDatabaseSchema/DESIGN.md),
+[Runtime](Sources/TimingDesignDatabaseRuntimeAdapter/DESIGN.md).
 
 ## Responsibilities and Boundaries
 
@@ -36,15 +39,13 @@ Source bindings retain one exact base revision and exact facet roots.
 shared with Xcircuite. Adopted TimingEngine contracts include
 [TimingCore strict source characterization](../TimingEngine/Sources/TimingCore/DESIGN.md).
 Domain semantics remain owned by those dependencies; this package preserves its
-schema and runtime-adapter source bytes without asserting that transitive
-dependency source or behavior is unchanged.
+schema semantics while the [Runtime owner](Sources/TimingDesignDatabaseRuntimeAdapter/DESIGN.md)
+defines bounded authenticated reads. Transitive dependency source and behavior
+remain under their own owners.
 
-TimingCore source inventory v2 is preserved canonically without reinterpreting
-D_NET declarations as loads or dropping complete CAP endpoints, owning nets,
-physical source identifiers, mirrored listings or same-net records. Reduction is
-owned by TimingCore; database encoding cannot manufacture approximation evidence.
-The nested v2 schema rejects legacy parasitic JSON. Sorting changes record order
-only, retaining all identifiers/values and exact parasitic facet binding.
+[Schema](Sources/TimingDesignDatabaseSchema/DESIGN.md) owns canonical state and
+source inventory contracts; [Runtime](Sources/TimingDesignDatabaseRuntimeAdapter/DESIGN.md)
+owns exact dependency admission, bounded reads and explicit invalidation.
 
 ## Verification and Change Impact
 
@@ -56,7 +57,7 @@ Existing schema/runtime behavioral tests own state admission and publication;
 dependency source-contract changes require the corresponding composing host
 verification and remain distinct from process qualification.
 
-TimingDatabaseState schema v2 rejects legacy v1 canonical state. Its canonicalization preserves CAP source IDs, endpoints, owners, values, D_NET declarations and resistance inventory without equipotential reduction.
+Schema version and source inventory verification are owned by the [schema design](Sources/TimingDesignDatabaseSchema/DESIGN.md#verification-and-change-impact).
 
 ## Exact PDK Identity Dependency Adoption
 
@@ -75,4 +76,4 @@ contract, not process qualification or unexecuted domain test coverage.
 
 The exact dependency closure consumes validated host serialization and checked actual-cell Runtime contracts. Legacy domain state remains under its existing owner; no stored structure or execution status becomes functional proof. The package manifest owns revision identity. Resolution and composing host integration verify dependency adoption; semantic evidence remains owned by the changed lower components.
 
-TimingDesign v2 port/net bindings and binary constant facts are preserved by canonical sorting and the timing-state codec. The lower CanonicalModel owner controls legacy design import; timing database schema/evidence grants no STA or functional proof. TimingDatabaseSchemaTests verifies these fields survive round-trip.
+The [schema design](Sources/TimingDesignDatabaseSchema/DESIGN.md) consumes TimingCore canonical models and owns codec verification. The [Runtime design](Sources/TimingDesignDatabaseRuntimeAdapter/DESIGN.md) consumes exact source bindings; stored state grants no STA or functional proof.
