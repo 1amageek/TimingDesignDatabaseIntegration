@@ -77,3 +77,15 @@ contract, not process qualification or unexecuted domain test coverage.
 The exact dependency closure consumes validated host serialization and checked actual-cell Runtime contracts. Legacy domain state remains under its existing owner; no stored structure or execution status becomes functional proof. The package manifest owns revision identity. Resolution and composing host integration verify dependency adoption; semantic evidence remains owned by the changed lower components.
 
 The [schema design](Sources/TimingDesignDatabaseSchema/DESIGN.md) consumes TimingCore canonical models and owns codec verification. The [Runtime design](Sources/TimingDesignDatabaseRuntimeAdapter/DESIGN.md) consumes exact source bindings; stored state grants no STA or functional proof.
+
+## Final Dependency Floor Compatibility
+
+[Package.swift](Package.swift) owns the final exact lower dependency selectors.
+Canonical timing/source-inventory and database source contracts remain unchanged.
+The existing public SQLite `exactDependenciesPublicationAndBoundedReadLifecycle`
+method composes six lower contributions and verifies exact source-root/revision
+correspondence, optional parasitic absence/presence, explicit invalidation, bounded
+live reads, retained exact reopening and authorization. Existing schema/reader
+evidence remains valid. This adoption changes no model, codec, source inventory,
+facet or STA law; stored canonical timing evidence does not qualify numerical STA
+or a manufacturing process.
