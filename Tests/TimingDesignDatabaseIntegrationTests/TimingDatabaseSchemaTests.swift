@@ -20,6 +20,23 @@ struct TimingDatabaseSchemaTests {
         #expect(state.libraries.map(\.name) == ["fixture-library"])
     }
 
+    @Test("canonical timing state preserves port aliases and constant drivers")
+    func aliasAndConstantRoundTrip() throws {
+        let fixture = try makeBindings()
+        let design = TimingDesign(topDesignName: "top", ports: [
+            .init(name: "clk", direction: .input), .init(name: "alias", direction: .output, net: "clk"),
+            .init(name: "out", direction: .output, net: "tie")], instances: [],
+            nets: [.init(name: "clk"), .init(name: "tie", constant: .one)])
+        let state = try TimingDatabaseState(sourceLogic: fixture.logic, sourceLibrary: fixture.library,
+            designArtifact: fixture.designArtifact, constraintArtifact: fixture.constraintArtifact,
+            design: design, constraints: fixture.constraints, libraries: fixture.libraries)
+        let decoded = try TimingDatabaseCanonicalCodec.decode(TimingDatabaseCanonicalCodec.encode(state))
+        #expect(decoded == state && decoded.design.schemaVersion == 2)
+        #expect(decoded.design.ports.first { $0.name == "alias" }?.netName == "clk")
+        #expect(decoded.design.ports.first { $0.name == "out" }?.netName == "tie")
+        #expect(decoded.design.net(named: "tie").constant == .one)
+    }
+
     @Test("canonical timing state preserves distributed CAP source inventory without reduction")
     func distributedParasiticsRoundTrip() throws {
         let fixture = try makeBindings()

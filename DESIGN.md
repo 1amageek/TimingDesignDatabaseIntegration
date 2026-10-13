@@ -74,3 +74,5 @@ contract, not process qualification or unexecuted domain test coverage.
 ## Actual-Cell Host Contract Adoption
 
 The exact dependency closure consumes validated host serialization and checked actual-cell Runtime contracts. Legacy domain state remains under its existing owner; no stored structure or execution status becomes functional proof. The package manifest owns revision identity. Resolution and composing host integration verify dependency adoption; semantic evidence remains owned by the changed lower components.
+
+TimingDesign v2 port/net bindings and binary constant facts are preserved by canonical sorting and the timing-state codec. The lower CanonicalModel owner controls legacy design import; timing database schema/evidence grants no STA or functional proof. TimingDatabaseSchemaTests verifies these fields survive round-trip.
