@@ -24,8 +24,8 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "11df4ff7d905d642b5935defb3bc1fbcfefda038"),
-        .package(url: "https://github.com/1amageek/TimingEngine.git", revision: "1e16c86c6e6240922f7e38315b5cd2fadf2643f8"),
-        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "20077f5a8a11b026289e0e4b4588e7afcd883fa6"),
+        .package(url: "https://github.com/1amageek/TimingEngine.git", revision: "28f53bcea77b2d5ff21a48b9c315876020465566"),
+        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "09a1d08f2a20829f3e3206ff8fe7eca8a00790c8"),
         .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "186e85e7e6bf05da0aba81f19e0b7ae40bcf51ef"),
         .package(url: "https://github.com/1amageek/ParasiticDesignDatabaseIntegration.git", revision: "ba26113d664fc573e5faa9bf69622d0d6a19830e"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
