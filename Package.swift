@@ -25,7 +25,7 @@ let package = Package(
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "711d92a028689b983d082ca5030608e6caa81650"),
         .package(url: "https://github.com/1amageek/TimingEngine.git", revision: "8443da0800b07612e5140c6fd325aa6b81b21619"),
-        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "e622a0ab0ff1a3603b3d5b876f70b6e5666442c7"),
+        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "044b0c6d4749429d75d63c9dc2dcb9b1e9eb2e6f"),
         .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "7f3757738200674dfff3db4138d019441bf64be6"),
         .package(url: "https://github.com/1amageek/ParasiticDesignDatabaseIntegration.git", revision: "0005c5d41896b62d8b3676526e9ba021c28744c3"),
         .package(url: "https://github.com/1amageek/LogicDesign.git", revision: "1a19e56b48860e291e6f9ac5d0abbbfd9ee40562"),

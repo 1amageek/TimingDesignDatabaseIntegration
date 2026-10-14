@@ -89,3 +89,10 @@ live reads, retained exact reopening and authorization. Existing schema/reader
 evidence remains valid. This adoption changes no model, codec, source inventory,
 facet or STA law; stored canonical timing evidence does not qualify numerical STA
 or a manufacturing process.
+
+The exact Logic database integration selector now consumes the lower LogicEngine
+closure after retirement of its legacy logical representation and CLI. This
+package uses current LogicIR RTL/gate models and preserves its existing schema,
+reader and source-binding contracts. The same public SQLite method verifies this
+caller compatibility; unchanged domain proofs remain owned by their original
+components and are not expanded by this dependency adoption.
