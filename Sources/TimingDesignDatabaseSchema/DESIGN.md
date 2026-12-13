@@ -14,7 +14,7 @@ DesignDatabase owns persistence, identities and candidate publication.
 |---|---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Host-only integration | Composes targets | No portable dependency reversal |
 | [Runtime](../TimingDesignDatabaseRuntimeAdapter/DESIGN.md) | used by | Codec/pages/plans | Publishes validated state | Preserve exact roots |
-| [TimingCore](../../../TimingEngine/Sources/TimingCore/DESIGN.md) | depends on | Canonical validator and v2 inventories | Owns domain meanings | Persisted values do not prove STA |
+| [TimingCore](../../../../Products/TimingEngine/Sources/TimingCore/DESIGN.md) | depends on | Canonical validator and v2 inventories | Owns domain meanings | Persisted values do not prove STA |
 | [Logic schema](../../../LogicDesignDatabaseIntegration/Sources/LogicDesignDatabaseSchema/DESIGN.md) | depends on | Exact gate binding | Names logical source | No actual-cell proof from draft gate state |
 | [Library schema](../../../StandardCellLibraryDesignDatabaseIntegration/Sources/StandardCellLibraryDesignDatabaseSchema/DESIGN.md) | depends on | Exact library binding | Names library source | Preserve content identity |
 | [Parasitic schema](../../../ParasiticDesignDatabaseIntegration/Sources/ParasiticDesignDatabaseSchema/DESIGN.md) | depends on | Optional exact parasitic binding | Names source inventory | Binding/data occur together |

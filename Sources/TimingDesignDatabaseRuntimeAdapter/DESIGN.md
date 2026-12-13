@@ -16,7 +16,7 @@ admission when composing actual source facets.
 |---|---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Host integration | Composes targets | Preserve declared profile |
 | [Schema](../TimingDesignDatabaseSchema/DESIGN.md) | depends on | Canonical state/pages/plans | Supplies immutable payloads | Preserve v2 source inventory |
-| [Database](../../../DesignDatabase/DESIGN.md) | depends on | Authenticated Runtime and exact leases | Owns revision authority | Public facade only |
+| [Database](../../../../Foundation/DesignDatabase/DESIGN.md) | depends on | Authenticated Runtime and exact leases | Owns revision authority | Public facade only |
 | [Logic](../../../LogicDesignDatabaseIntegration/DESIGN.md) | depends on | Exact gate facet root | Source binding | No inferred actual-cell correspondence |
 | [Library](../../../StandardCellLibraryDesignDatabaseIntegration/DESIGN.md) | depends on | Exact library root | Source binding | Lower owns PDK compatibility |
 | [Parasitic](../../../ParasiticDesignDatabaseIntegration/DESIGN.md) | depends on | Optional exact IR root | Source inventory binding | Lower owns PDK/corner/net compatibility |
