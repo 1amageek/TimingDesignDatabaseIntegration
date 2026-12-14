@@ -38,3 +38,18 @@ performs no equipotential reduction. The registration v1, binding manifest,
 own canonical v2 roundtrip, aliases/constants, complete distributed parasitic
 inventory and invalid constraint/binding refusal. Runtime tests own persisted
 exact dependency admission. Changes require downstream Physical/Host checks.
+
+## Distributed SPEF inventory
+
+| TimingCore input | Canonical state and readback |
+| --- | --- |
+| Version 3 | Preserve delimiter, endpoint owners, complete RES and CAP records including source IDs and lines, declared capacitance and resistance inventory. Sort networks by name, CAP and RES by source, connections by endpoint. |
+| Version 2 | Preserve an already canonical inventory and its legacy version. Refuse noncanonical order when normalization would promote a legacy record to distributed topology. |
+
+Two routes with the same totals but different edges must have different
+canonical bytes. Preserve exact zero resistance. Unresolved scoped pins must
+fail SPEF ownership admission before publication. The pure projection uses
+the existing document limits, O(n) transient storage and O(n log n) sorting.
+It adds no runtime state. Schema tests check delimiter, topology, legacy
+identity and ordering. The runtime suite reads a declared connection pair
+through a bounded SQLite snapshot and a retained revision after reopening.

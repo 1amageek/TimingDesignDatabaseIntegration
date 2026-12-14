@@ -119,7 +119,7 @@ struct TimingDatabaseRuntimeTests {
         let gateReceipt = try await publish(.logic(.gate(inputs.gate, sourceRTL:
             LogicDatabaseFacetSourceBinding(sourceRevision: rtlReceipt.candidateRevision, sourceFacet: .rtl, sourceRootDigest: rtlRoot))),
             at: rtlReceipt.candidateRevision, operation: "publish-gate", handle: handle)
-        let timingParasitics = try SPEFParser().parse(Data("*D_NET n1 0\n*RES\n1 n1:p n1:i 1\n*END\n".utf8))
+        let timingParasitics = try SPEFParser().parse(Data("*D_NET n1 0\n*CONN\n*P n1:p I\n*P n1:i O\n*RES\n1 n1:p n1:i 1\n*END\n".utf8))
         func timing(revision: DesignRevisionReference? = nil, wrong: TimingFacetInvalidation.Dependency? = nil,
             omitParasitics: Bool = false) throws -> TimingDatabaseState {
             let revision = revision ?? gateReceipt.candidateRevision
@@ -156,6 +156,8 @@ struct TimingDatabaseRuntimeTests {
         defer { _ = await candidate.close() }
         let current = try await reader.readState(from: candidate, budget: TimingDatabaseReadBudget())
         #expect(current.timing == admitted && current.invalidation == nil && current.isSemanticallyCurrent)
+        #expect(current.timing?.parasitics == timingParasitics)
+        #expect(current.timing?.parasitics?.networks.first?.connections.count == 2)
         let document = try TimingDatabaseCanonicalDocument(state: admitted)
         let exactBudget = try TimingDatabaseReadBudget(maximumDocumentByteCount: document.canonicalData.count)
         #expect(try await reader.readState(from: candidate, budget: exactBudget) == current)

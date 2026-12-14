@@ -59,6 +59,60 @@ struct TimingDatabaseSchemaTests {
         }
     }
 
+    @Test("equal resistance totals retain different SPEF topology and delimiter")
+    func distinctDistributedSources() throws {
+        let fixture = try makeBindings()
+        let binding = try ParasiticDatabaseFacetSourceBinding(
+            sourceRevision: fixture.logic.sourceRevision, sourceRootDigest: timingDigest("14"))
+        func state(_ inventory: TimingParasitics) throws -> TimingDatabaseState {
+            try TimingDatabaseState(
+                sourceLogic: fixture.logic, sourceLibrary: fixture.library,
+                sourceParasitics: binding, designArtifact: fixture.designArtifact,
+                constraintArtifact: fixture.constraintArtifact, design: fixture.design,
+                constraints: fixture.constraints, libraries: fixture.libraries, parasitics: inventory)
+        }
+        let text = """
+        *DELIMITER |
+        *D_NET out 0
+        *CONN
+        *P sink|pin O
+        *P driver I
+        *RES
+        1 driver out|1 0
+        2 out|1 sink|pin 100
+        *END
+        """
+        let source = try SPEFParser().parse(Data(text.utf8))
+        let rerouted = text.replacingOccurrences(of: "2 out|1 sink|pin", with: "2 driver sink|pin")
+        let changed = try SPEFParser().parse(Data(rerouted.utf8))
+        let baseline = try state(source)
+        let bytes = try TimingDatabaseCanonicalCodec.encode(baseline)
+        let decoded = try TimingDatabaseCanonicalCodec.decode(bytes)
+        #expect(decoded.parasitics == source)
+        #expect(decoded.parasitics?.pinDelimiter == "|")
+        #expect(decoded.parasitics?.networks.first?.resistances.first?.resistance == 0)
+        #expect(source.networks.first?.resistanceInventory == changed.networks.first?.resistanceInventory)
+        let other = try state(changed)
+        #expect(try TimingDatabaseCanonicalCodec.encode(other) != bytes)
+        let network = try #require(source.networks.first)
+        let reversed = TimingParasitics(pinDelimiter: "|", networks: [
+            .init(name: network.name, resistanceInventory: network.resistanceInventory,
+                  resistances: network.resistances.reversed(), connections: network.connections.reversed())
+        ])
+        #expect(try state(reversed) == baseline)
+        let omitted = text.replacingOccurrences(of: "*P sink|pin O\n", with: "")
+        #expect(throws: TimingError.spefOwnership(.unknownEndpoint(line: 7, endpoint: "sink|pin"))) {
+            _ = try SPEFParser().parse(Data(omitted.utf8))
+        }
+        let legacyBytes = Data(#"{"schemaVersion":2,"networks":[]}"#.utf8)
+        let legacy = try JSONDecoder().decode(TimingParasitics.self, from: legacyBytes)
+        let legacyState = try state(legacy)
+        let persisted = try TimingDatabaseCanonicalCodec.encode(legacyState)
+        let restored = try TimingDatabaseCanonicalCodec.decode(persisted)
+        #expect(restored.parasitics == legacy)
+        #expect(restored.parasitics?.hasDistributedTopology == false)
+    }
+
     @Test("invalid clocks are rejected before candidate preparation")
     func invalidClockIsRejected() throws {
         let fixture = try makeBindings()

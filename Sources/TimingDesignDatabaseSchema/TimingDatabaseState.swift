@@ -101,7 +101,7 @@ public struct TimingDatabaseState: Sendable, Hashable, Codable {
               libraries == libraries.map(Self.canonical).sorted(by: {
                   $0.name < $1.name
               }),
-              parasitics == parasitics.map(Self.canonical) else {
+              parasitics?.networks == parasitics.map(Self.canonicalNetworks) else {
             throw .nonCanonicalOrdering
         }
     }
@@ -159,14 +159,25 @@ public struct TimingDatabaseState: Sendable, Hashable, Codable {
     }
 
     private static func canonical(_ source: TimingParasitics) -> TimingParasitics {
-        TimingParasitics(
+        guard source.hasDistributedTopology else { return source }
+        return TimingParasitics(
             designName: source.designName,
-            networks: source.networks.sorted { $0.name < $1.name }.map { network in
-                .init(name: network.name, declaredCapacitance: network.declaredCapacitance,
-                      resistanceInventory: network.resistanceInventory,
-                      capacitances: network.capacitances.sorted { $0.source < $1.source })
-            }
+            pinDelimiter: source.pinDelimiter,
+            networks: canonicalNetworks(source)
         )
+    }
+
+    private static func canonicalNetworks(_ source: TimingParasitics) -> [TimingParasitics.Network] {
+        source.networks.sorted { $0.name < $1.name }.map { network in
+            .init(
+                name: network.name,
+                declaredCapacitance: network.declaredCapacitance,
+                resistanceInventory: network.resistanceInventory,
+                capacitances: network.capacitances.sorted { $0.source < $1.source },
+                resistances: network.resistances.sorted { $0.source < $1.source },
+                connections: network.connections.sorted()
+            )
+        }
     }
 
     private static func delayOrder(
