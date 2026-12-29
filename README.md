@@ -1,15 +1,18 @@
 # TimingDesignDatabaseIntegration
 
-Host-only persistence integration for timing design, constraints, libraries, and exact
-dependency bindings.
+Host-only DesignDatabase integration for timing design, constraints, libraries,
+parasitics, and exact dependency bindings.
 
-| Product | Responsibility |
+## Responsibility
+
+| This package owns | This package does not own |
 |---|---|
-| `TimingDesignDatabaseSchema` | Canonical timing state, validation, paging, and source contracts |
-| `TimingDesignDatabaseRuntimeAdapter` | Exact-base plan compilation and bounded snapshot projection |
+| `TimingDesignDatabaseSchema`: canonical timing state, validation, source contracts, and paging | STA, signal-integrity analysis, or Liberty parsing |
+| `TimingDesignDatabaseRuntimeAdapter`: exact-base plan compilation and bounded snapshots | Database provider/workspace selection |
+| Exact logic, standard-cell, and parasitic binding admission | Timing verdict or production qualification evidence |
+| Stale-binding rejection before candidate publication | Approval, promotion, or release policy |
 
-Timing verdicts remain exact-revision evidence. The adapter admits canonical state only
-when logic, standard-cell, and parasitic bindings match the selected dependency roots.
+Timing results remain exact-revision evidence.
 
 ## Verification
 
